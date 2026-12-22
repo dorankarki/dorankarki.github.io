@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doran Karki: I chase the questions that bother me</title>
+<meta name="description" content="Doran Karki, a pre-primary teacher from Nepal living in Sydney. I chase the questions that bother me: some I investigate, some I build my way out of with AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doran Karki: I chase the questions that bother me">
+<meta property="og:description" content="A pre-primary teacher from Nepal, living in Sydney. Some questions I investigate. Some I build my way out of with AI.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23171615'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23e5484d' text-anchor='middle'%3E?%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#fbfaf7; --ink:#171615; --soft:#66615b; --line:#e4e0d8; --card:#ffffff; --red:#c8322b; --build:#1f5f4a; --ask:#8a4b12; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#131211; --ink:#f1eee8; --soft:#a8a29a; --line:#2c2a27; --card:#1b1a18; --red:#ee5d55; --build:#7fd0b0; --ask:#e9ad6c; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--bg); color:var(--ink);
+         font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+  main { max-width:580px; margin:0 auto; padding:36px 20px 48px; }
+  a { color:inherit; }
+  .serif { font-family:"New York", "Iowan Old Style", Georgia, serif; }
+
+  /* who */
+  .ne { color:var(--soft); font-size:16px; }
+  h1 { font-size:34px; font-weight:700; letter-spacing:-.6px; line-height:1.15; margin-top:2px; }
+  .who { font-family:"New York", "Iowan Old Style", Georgia, serif; font-size:21px; line-height:1.42; margin-top:14px; }
+  .who .mark { color:var(--red); }
+
+  /* two doors */
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; }
+  .door { display:block; text-decoration:none; background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:14px 14px 13px; }
+  .door .verb { font-size:19px; font-weight:700; letter-spacing:-.2px; }
+  .door .what { font-size:14.5px; line-height:1.35; margin-top:3px; }
+  .door .on { font-size:13.5px; color:var(--soft); margin-top:9px; }
+  .door.b .verb { color:var(--build); } .door.a .verb { color:var(--ask); }
+  .lang { color:var(--soft); font-size:14.5px; margin-top:12px; }
+
+  /* sections */
+  section { margin-top:42px; }
+  h2 { font-size:21px; font-weight:700; letter-spacing:-.3px; }
+  .sub { color:var(--soft); font-size:15.5px; margin-top:3px; }
+
+  .qs { margin-top:12px; border-top:1px solid var(--line); }
+  a.q { display:grid; grid-template-columns:1fr auto; column-gap:12px; align-items:center; text-decoration:none;
+        padding:14px 0; border-bottom:1px solid var(--line); }
+  .q .tag { font-size:13px; font-weight:600; }
+  .q .tag.b { color:var(--build); } .q .tag.a { color:var(--ask); }
+  .q .tag span { color:var(--soft); font-weight:400; }
+  .q .ask { font-family:"New York", "Iowan Old Style", Georgia, serif; font-size:18.5px; line-height:1.33; margin-top:2px; }
+  .q .got { color:var(--soft); font-size:14.5px; line-height:1.4; margin-top:4px; }
+  .q .go { color:var(--soft); font-size:19px; }
+  a.q:hover .go, a.q:active .go { color:var(--red); }
+
+  .why p { margin-top:10px; }
+
+  .talk { border-left:3px solid var(--red); padding:2px 0 2px 16px; }
+  .talk p { margin-top:6px; color:var(--soft); font-size:16px; }
+  .talk a { display:inline-block; margin-top:12px; font-weight:600; text-decoration:underline;
+            text-decoration-color:var(--red); text-underline-offset:4px; padding:4px 0; }
+
+  ul.made { list-style:none; margin-top:10px; }
+  ul.made li { margin-top:12px; font-size:16px; }
+  ul.made b { font-weight:600; }
+  ul.made span { color:var(--soft); }
+  ul.made a { text-decoration-color:var(--red); text-underline-offset:3px; }
+
+  footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); color:var(--soft); font-size:14px; }
+  footer .links { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:8px; }
+  footer a { color:var(--soft); padding:4px 0; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- WHO: one screen. Name, one sentence, two doors. -->
+  <p class="ne">नमस्ते। म प्री-प्राइमरी टिचर हुँ।</p>
+  <h1>Doran Karki</h1>
+  <p class="who">A pre-primary teacher from Nepal, living in Sydney. When a question bothers me, I chase it<span class="mark">.</span> Some I investigate. Some I build my way out of with AI. Then I show you everything.</p>
+
+  <div class="doors">
+    <a class="door b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
+      <div class="verb">I build</div>
+      <div class="what">The Claude series: real things made with AI, step by step</div>
+      <div class="on">TikTok →</div>
+    </a>
+    <a class="door a" href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">
+      <div class="verb">I investigate</div>
+      <div class="what">Almost Nobody Asks: the full story, with sources</div>
+      <div class="on">YouTube →</div>
+    </a>
+  </div>
+  <p class="lang">I speak Nepali in my videos. With English subtitles.</p>
+
+  <!-- PROOF: the questions. Newest on top. UPDATE HERE each time a video goes out:
+       copy one <a class="q"> block, change the words and the link. -->
+  <section>
+    <h2>Questions I've chased</h2>
+    <p class="sub">Tap one to watch what happened.</p>
+    <div class="qs">
+
+      <!-- Claude series: these four open the TikTok profile until each video's own link is pasted in -->
+      <a class="q" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
+        <div><div class="tag b">Built <span>· Claude series, Part 4 · out Thu 24 Dec</span></div>
+          <div class="ask">Will you trust me if I don't show my face?</div>
+          <div class="got">My voice gets small in front of a camera. So I recorded only my voice and let Claude cut the pauses.</div></div>
+        <div class="go">→</div></a>
+
+      <a class="q" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
+        <div><div class="tag b">Built <span>· Claude series, Part 3 · out 22 Dec, 7:30 pm</span></div>
+          <div class="ask">My video got 448 views. Theirs got 577,600. Was I doing it wrong?</div>
+          <div class="got">I was comparing my normal day with someone's best day. Then I turned a photo into a moving cartoon. Extra cost: Rs 0.</div></div>
+        <div class="go">→</div></a>
+
+      <a class="q" href="https://youtu.be/PZ_oDskUAzY" target="_blank" rel="noopener">
+        <div><div class="tag a">Investigated <span>· YouTube</span></div>
+          <div class="ask">Did AI make me better, or just busy?</div>
+          <div class="got">My 2026 with AI, looked at honestly.</div></div>
+        <div class="go">→</div></a>
+
+      <a class="q" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
+        <div><div class="tag b">Built <span>· Claude series, Part 2</span></div>
+          <div class="ask">I had never made an animation. Could I make a scene from the Ramayana?</div>
+          <div class="got">A painted Bharat Milap scene. Cost: Rs 4,443.</div></div>
+        <div class="go">→</div></a>
+
+      <a class="q" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
+        <div><div class="tag b">Built <span>· Claude series, Part 1</span></div>
+          <div class="ask">Can a teacher who can't code make his own app?</div>
+          <div class="got">I asked Claude in Nepali. Nine minutes later, my own photo colour app opened.</div></div>
+        <div class="go">→</div></a>
+
+      <a class="q" href="https://youtu.be/8QJVgB94ZkY" target="_blank" rel="noopener">
+        <div><div class="tag a">Investigated <span>· YouTube</span></div>
+          <div class="ask">Is dhukuti illegal in Australia?</div>
+          <div class="got">Many Nepali families here run one. I checked.</div></div>
+        <div class="go">→</div></a>
+
+      <a class="q" href="https://youtu.be/BD-aRW7kjeo" target="_blank" rel="noopener">
+        <div><div class="tag a">Investigated <span>· YouTube</span></div>
+          <div class="ask">What happens to people who actually win Powerball?</div>
+          <div class="got">The odds are 1 in 134,490,400. I followed the ones who won.</div></div>
+        <div class="go">→</div></a>
+
+    </div>
+  </section>
+
+  <!-- WHY: the person -->
+  <section class="why">
+    <h2>Why I do this</h2>
+    <p>Living abroad, I don't have the friend I used to talk to, and the time zones never match. These videos are how I talk now. I'd like you to talk back.</p>
+    <p>I'm not a tech person. I teach small children. If I can do this, so can you, and I show the parts that went wrong too.</p>
+  </section>
+
+  <!-- TALK BACK -->
+  <section class="talk">
+    <h2>Which question should I chase next?</h2>
+    <p>Something that bothers you, that nobody around you is asking. Leave it as a comment on my newest video.</p>
+    <a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">Tell me on TikTok →</a>
+  </section>
+
+  <!-- EMAIL SIGNUP: ready but NOT shown, because a form that does nothing looks broken.
+       To switch on: make a free newsletter account, put its form address in action="",
+       then delete this comment's first and last line.
+  <section>
+    <h2>One email when I finish something big</h2>
+    <p class="sub">No weekly emails. Only when there is a real thing to show.</p>
+    <form action="" method="post" style="display:flex;gap:8px;margin-top:12px">
+      <input type="email" name="email" required placeholder="your@email.com" aria-label="Your email"
+             style="flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)">
+      <button type="submit" style="font:inherit;font-weight:600;font-size:16px;padding:12px 16px;border:0;border-radius:12px;background:var(--ink);color:var(--bg)">Tell me</button>
+    </form>
+  </section>
+  -->
+
+  <!-- ALSO MADE: proof outside the videos -->
+  <section>
+    <h2>Also built with AI</h2>
+    <ul class="made">
+      <li><b><a href="https://www.tiktok.com/@ainadanda.tales" target="_blank" rel="noopener">Ainadanda Tales</a></b> <span>· a Nepali village I built in Roblox, with short stories about a boy called Tika.</span></li>
+      <li><b>LUT Picker</b> <span>· my own Mac app for choosing colour looks for photos. I use it for my own work.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/insidethebrain_doran" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.threads.net/@insidethebrain_doran" target="_blank" rel="noopener">Threads</a>
+    </div>
+    Sydney, Australia · Updated December 2026
+  </footer>
+
+</main>
+</body>
+</html>
