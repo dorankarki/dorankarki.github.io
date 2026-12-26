@@ -108,7 +108,7 @@
     section{margin-top:64px} h2{font-size:32px}
     .qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px} .qs a.q{margin-top:0}
     .qs a.q:last-child:nth-child(odd){grid-column:1/-1}
-    main>section.why{grid-column:1} main>section.talk{grid-column:2;align-self:center}
+    main>section.why{max-width:820px}
     .why p{font-size:18px}
     a.q,.door,.aina{transition:transform .15s ease, box-shadow .15s ease}
     a.q:hover,.door:hover,.aina:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
 </script>
 </head>
 <body>
-<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
 <main>
 
   <!-- WHO: one screen. Name, one sentence, two doors. -->
@@ -221,6 +221,13 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
     </a>
   </div>
   <p class="lang"><em class="en">I speak Nepali in my videos. With English subtitles.</em><em class="ne" lang="ne">म भिडियोमा नेपाली बोल्छु। अंग्रेजी सबटाइटलसहित।</em></p>
+
+  <!-- WHY: the person -->
+  <section class="why">
+    <h2 id="why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></h2>
+    <p><em class="en">Living abroad, I don't have the friend I used to talk to, and the time zones never match. These videos are how I talk now. I'd like you to talk back.</em><em class="ne" lang="ne">विदेशमा बस्दा, पहिले कुरा गर्ने साथी अहिले छैन, र समय कहिल्यै मिल्दैन। अहिले म यिनै भिडियोबाट कुरा गर्छु। तपाईं पनि मसँग कुरा गर्नुहोस् भन्ने चाहन्छु।</em></p>
+    <p><em class="en">I'm not a tech person. I teach small children. If I can do this, so can you, and I show the parts that went wrong too.</em><em class="ne" lang="ne">म टेक मान्छे होइन। म साना बच्चालाई पढाउँछु। मैले सकेँ भने तपाईं पनि सक्नुहुन्छ, र बिग्रेका कुरा पनि म देखाउँछु।</em></p>
+  </section>
 
   <!-- JOURNAL: newest entry. Made by build.py from journal.md -->
   <!--journal-start-->
@@ -319,13 +326,6 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
           <div class="got"><em class="en">The short version of my YouTube documentary.</em><em class="ne" lang="ne">मेरो YouTube डकुमेन्ट्रीको छोटो रूप।</em></div></div>
         <div class="go">→</div></a>
     </div>
-  </section>
-
-  <!-- WHY: the person -->
-  <section class="why">
-    <h2 id="why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></h2>
-    <p><em class="en">Living abroad, I don't have the friend I used to talk to, and the time zones never match. These videos are how I talk now. I'd like you to talk back.</em><em class="ne" lang="ne">विदेशमा बस्दा, पहिले कुरा गर्ने साथी अहिले छैन, र समय कहिल्यै मिल्दैन। अहिले म यिनै भिडियोबाट कुरा गर्छु। तपाईं पनि मसँग कुरा गर्नुहोस् भन्ने चाहन्छु।</em></p>
-    <p><em class="en">I'm not a tech person. I teach small children. If I can do this, so can you, and I show the parts that went wrong too.</em><em class="ne" lang="ne">म टेक मान्छे होइन। म साना बच्चालाई पढाउँछु। मैले सकेँ भने तपाईं पनि सक्नुहुन्छ, र बिग्रेका कुरा पनि म देखाउँछु।</em></p>
   </section>
 
   <!-- TALK BACK -->
