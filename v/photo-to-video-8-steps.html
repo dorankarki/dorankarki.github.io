@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still only scrolling? Can one photo of you become a video in 8 steps? · Doran Karki</title>
+<link rel="stylesheet" href="../site.css">
+<script>
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
+var d=document.documentElement;d.setAttribute('data-lang',l);
+/* the line that types itself under the name: change the words here */
+var P={en:["I'm a pre-primary teacher.","I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्री-प्राइमरी टिचर हुँ।","म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var timer=null;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
+  var list=P[l]||P.en,pi=0,ci=0,del=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
+  (function tick(){var c=chars(list[pi]);
+    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
+    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
+  var b=t.closest&&t.closest('[data-set]');
+  if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
+  if(!m)return;
+  if(t.closest&&t.closest('.menub')){var o=m.classList.toggle('open');t.closest('.menub').setAttribute('aria-expanded',o?'true':'false');return}
+  m.classList.remove('open');});
+document.addEventListener('keydown',function(e){var m=document.getElementById('menu');if(e.key==='Escape'&&m)m.classList.remove('open')});
+document.addEventListener('DOMContentLoaded',startTyping);})();
+</script>
+</head>
+<body>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<main class="page">
+<a class="back" href="../index.html">← Doran Karki</a>
+<article class="vp">
+  <div class="tag b"><em class="en">Built</em><em class="ne" lang="ne">बनाएँ</em> <span>· TikTok carousel · 24 Dec</span></div>
+  <h1><em class="en">Still only scrolling? Can one photo of you become a video in 8 steps?</em><em class="ne" lang="ne">अझै scroll मात्र? तपाईंको १ फोटोबाट ८ Step मा भिडियो बन्छ?</em></h1>
+  <div class="desc">
+    <p><em class="en">After a tiring day, looking for something fun on the phone is fine. I do it too. But while having fun I learned one thing: to make an animation character from my own photo. The man in the topi is me.</em><em class="ne" lang="ne">दिनभरि थाकेपछि मोबाइलमा रमाइलो खोज्नु ठिकै हो। म पनि त्यही गर्छु। तर रमाइलो गर्दागर्दै एउटा कुरा सिकेँ: आफ्नै फोटोबाट animation को पात्र बनाउन। टोपी लगाएको त्यो मान्छे म नै हुँ।</em></p>
+    <p><em class="en">The 8 steps: 1. Tell Gemini your story, in Nepali. 2. Make the character from your photo: front, left, right. 3. Make one picture for every scene. 4. Put that picture into Google Flow. 5. Say what happens: one clip, one job. 6. Also say what must not change. 7. Check every clip. 8. Join only the good parts.</em><em class="ne" lang="ne">८ Step: १. Gemini लाई नेपालीमै आफ्नो कथा भन्नुहोस्। २. आफ्नो फोटोबाट पात्र बनाउनुहोस्: अगाडि, बायाँ, दायाँ। ३. हरेक दृश्यको एउटा फोटो बनाउनुहोस्। ४. Google Flow मा त्यो फोटो राख्नुहोस्। ५. के हुन्छ भन्नुहोस्: एउटा clip, एउटा काम। ६. के नबदलियोस्, त्यो पनि भन्नुहोस्। ७. हरेक clip जाँच्नुहोस्। ८. राम्रो भाग मात्र जोड्नुहोस्।</em></p>
+  </div>
+  <!-- no player yet: this video's own TikTok link is not in the files. Put its number in build.py (tt=) and run build.py -->
+  <img class="cover" src="../img/photo-to-video-8-steps.jpg" alt="Still only scrolling? Can one photo of you become a video in 8 steps?">
+  <a class="cta b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener"><em class="en">Watch on TikTok →</em><em class="ne" lang="ne">TikTok मा हेर्नुहोस् →</em></a>
+  
+  <div class="pn"><a href="chai-poem.html">← <em class="en">I burnt the chai while filming the rain. So I wrote it a poem.</em><em class="ne" lang="ne">पानी खिच्दाखिच्दै चिया डढ्यो। अनि मैले चियालाई कविता लेखेँ।</em></a><a href="claude-part-4.html"><em class="en">Will you trust me if I don't show my face?</em><em class="ne" lang="ne">अनुहार नदेखाए, तपाईं मलाई विश्वास गर्नुहुन्छ?</em> →</a></div>
+</article>
+<footer><div class="links"><a href="../index.html">Home</a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div>Sydney, Australia</footer>
+</main>
+</body>
+</html>
