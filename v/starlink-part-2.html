@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlink, part 2: is it still worth it? · Doran Karki</title>
+<link rel="stylesheet" href="../site.css">
+<script>
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
+var d=document.documentElement;d.setAttribute('data-lang',l);
+/* the line that types itself under the name: change the words here */
+var P={en:["I'm a pre-primary teacher.","I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्री-प्राइमरी टिचर हुँ।","म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var timer=null;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
+  var list=P[l]||P.en,pi=0,ci=0,del=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
+  (function tick(){var c=chars(list[pi]);
+    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
+    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
+  var b=t.closest&&t.closest('[data-set]');
+  if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
+  if(!m)return;
+  if(t.closest&&t.closest('.menub')){var o=m.classList.toggle('open');t.closest('.menub').setAttribute('aria-expanded',o?'true':'false');return}
+  m.classList.remove('open');});
+document.addEventListener('keydown',function(e){var m=document.getElementById('menu');if(e.key==='Escape'&&m)m.classList.remove('open')});
+document.addEventListener('DOMContentLoaded',startTyping);})();
+</script>
+</head>
+<body>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<main class="page">
+<a class="back" href="../index.html">← Doran Karki</a>
+<article class="vp">
+  <div class="tag a"><em class="en">Investigated</em><em class="ne" lang="ne">खोजेँ</em> <span>· TikTok · Dec</span></div>
+  <h1><em class="en">Starlink, part 2: is it still worth it?</em><em class="ne" lang="ne">Starlink, भाग २: अझै पनि ठीक छ?</em></h1>
+  <div class="desc">
+    <p><em class="en">Part 1 left three questions open: does it survive the rain, is it good for gaming, and what is the catch.</em><em class="ne" lang="ne">भाग १ ले तीन प्रश्न बाँकी राखेको थियो: पानी परे चल्छ? गेमिङको लागि ठीक छ? र लुकेको कुरा के हो?</em></p>
+    <p><em class="en">You asked in the comments, so I answered. I kept it.</em><em class="ne" lang="ne">तपाईंहरूले कमेन्टमा सोध्नुभयो, त्यसैले जवाफ दिएँ। मैले Starlink राखेँ।</em></p>
+  </div>
+  <!-- no player yet: this video's own TikTok link is not in the files. Put its number in build.py (tt=) and run build.py -->
+  <img class="cover" src="../img/starlink-part-2.jpg" alt="Starlink, part 2: is it still worth it?">
+  <a class="cta a" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener"><em class="en">Watch on TikTok →</em><em class="ne" lang="ne">TikTok मा हेर्नुहोस् →</em></a>
+  
+  <div class="pn"><a href="powerball.html">← <em class="en">What happens to people who actually win Powerball?</em><em class="ne" lang="ne">Powerball साँच्चै जित्ने मान्छेलाई के हुन्छ?</em></a><a href="gold.html"><em class="en">Gold: buy now or wait?</em><em class="ne" lang="ne">सुन: अहिले किन्ने कि पर्खने?</em> →</a></div>
+</article>
+<footer><div class="links"><a href="../index.html">Home</a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div>Sydney, Australia</footer>
+</main>
+</body>
+</html>

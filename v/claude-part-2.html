@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I had never made an animation. Could I make a scene from the Ramayana? · Doran Karki</title>
+<link rel="stylesheet" href="../site.css">
+<script>
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
+var d=document.documentElement;d.setAttribute('data-lang',l);
+/* the line that types itself under the name: change the words here */
+var P={en:["I'm a pre-primary teacher.","I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्री-प्राइमरी टिचर हुँ।","म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var timer=null;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
+  var list=P[l]||P.en,pi=0,ci=0,del=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
+  (function tick(){var c=chars(list[pi]);
+    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
+    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
+  var b=t.closest&&t.closest('[data-set]');
+  if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
+  if(!m)return;
+  if(t.closest&&t.closest('.menub')){var o=m.classList.toggle('open');t.closest('.menub').setAttribute('aria-expanded',o?'true':'false');return}
+  m.classList.remove('open');});
+document.addEventListener('keydown',function(e){var m=document.getElementById('menu');if(e.key==='Escape'&&m)m.classList.remove('open')});
+document.addEventListener('DOMContentLoaded',startTyping);})();
+</script>
+</head>
+<body>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<main class="page">
+<a class="back" href="../index.html">← Doran Karki</a>
+<article class="vp">
+  <div class="tag b"><em class="en">Built</em><em class="ne" lang="ne">बनाएँ</em> <span>· Claude series, Part 2 · 19 Dec</span></div>
+  <h1><em class="en">I had never made an animation. Could I make a scene from the Ramayana?</em><em class="ne" lang="ne">मैले कहिल्यै एनिमेसन बनाएको थिइनँ। रामायणको एउटा दृश्य बनाउन सक्छु?</em></h1>
+  <div class="desc">
+    <p><em class="en">I'm a pre-primary teacher, still learning AI, and I had never made an animation.</em><em class="ne" lang="ne">म प्री-प्राइमरी टिचर हुँ, AI सिक्दै छु, र मैले कहिल्यै एनिमेसन बनाएको थिइनँ।</em></p>
+    <p><em class="en">I planned the story with Claude: a painted Bharat Milap scene from the Ramayana. Claude for the story, Midjourney for the pictures, Blender for the camera. Most of the video clips were free.</em><em class="ne" lang="ne">कथा Claude सँग प्लान गरेँ: रामायणको भरत मिलापको दृश्य, चित्रजस्तो। कथाको लागि Claude, चित्रको लागि Midjourney, क्यामेराको लागि Blender। धेरैजसो भिडियो क्लिप फ्री थिए।</em></p>
+    <p><em class="en">It cost Rs 4,443, and I show where every rupee went.</em><em class="ne" lang="ne">खर्च रु ४,४४३ लाग्यो, र हरेक रुपैयाँ कहाँ गयो म देखाउँछु।</em></p>
+  </div>
+  <!-- no player yet: this video's own TikTok link is not in the files. Put its number in build.py (tt=) and run build.py -->
+  <img class="cover" src="../img/claude-part-2.jpg" alt="I had never made an animation. Could I make a scene from the Ramayana?">
+  <a class="cta b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener"><em class="en">Watch on TikTok →</em><em class="ne" lang="ne">TikTok मा हेर्नुहोस् →</em></a>
+  
+  <div class="pn"><a href="ai-better-or-busy.html">← <em class="en">Did AI make me better, or just busy?</em><em class="ne" lang="ne">AI ले मलाई Better बनायो कि Busy?</em></a><a href="claude-part-1.html"><em class="en">Can a teacher who can't code make his own app?</em><em class="ne" lang="ne">कोड नजान्ने टिचरले आफ्नै एप बनाउन सक्छ?</em> →</a></div>
+</article>
+<footer><div class="links"><a href="../index.html">Home</a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div>Sydney, Australia</footer>
+</main>
+</body>
+</html>

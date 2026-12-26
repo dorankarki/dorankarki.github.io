@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will you trust me if I don&#x27;t show my face? · Doran Karki</title>
+<link rel="stylesheet" href="../site.css">
+<script>
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
+var d=document.documentElement;d.setAttribute('data-lang',l);
+/* the line that types itself under the name: change the words here */
+var P={en:["I'm a pre-primary teacher.","I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्री-प्राइमरी टिचर हुँ।","म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var timer=null;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
+  var list=P[l]||P.en,pi=0,ci=0,del=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
+  (function tick(){var c=chars(list[pi]);
+    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
+    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
+  var b=t.closest&&t.closest('[data-set]');
+  if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
+  if(!m)return;
+  if(t.closest&&t.closest('.menub')){var o=m.classList.toggle('open');t.closest('.menub').setAttribute('aria-expanded',o?'true':'false');return}
+  m.classList.remove('open');});
+document.addEventListener('keydown',function(e){var m=document.getElementById('menu');if(e.key==='Escape'&&m)m.classList.remove('open')});
+document.addEventListener('DOMContentLoaded',startTyping);})();
+</script>
+</head>
+<body>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<main class="page">
+<a class="back" href="../index.html">← Doran Karki</a>
+<article class="vp">
+  <div class="tag b"><em class="en">Built</em><em class="ne" lang="ne">बनाएँ</em> <span>· Claude series, Part 4 · 23 Dec</span></div>
+  <h1><em class="en">Will you trust me if I don't show my face?</em><em class="ne" lang="ne">अनुहार नदेखाए, तपाईं मलाई विश्वास गर्नुहुन्छ?</em></h1>
+  <div class="desc">
+    <p><em class="en">On camera my voice goes small and my eyes stay on the script. So I turned the camera off.</em><em class="ne" lang="ne">क्यामेरा अगाडि मेरो आवाज सानो हुन्छ, आँखा स्क्रिप्टमा जान्छ। त्यसैले मैले क्यामेरा बन्द गरेँ।</em></p>
+    <p><em class="en">Then the fear came: will people trust me if they don't see my face? I recorded only my voice, read the script three times, and Claude cut the pauses: 84 seconds became 47.</em><em class="ne" lang="ne">तर डर लाग्यो: अनुहार नदेखे मान्छेले विश्वास गर्छन् त? मैले आवाज मात्र रेकर्ड गरेँ, स्क्रिप्ट तीन चोटि पढेँ, अनि Claude ले पज काट्यो: ८४ सेकेन्ड ४७ सेकेन्ड भयो।</em></p>
+    <p><em class="en">My face is there in a few silent clips. It feels a bit weird. But in my voice, I'm confident.</em><em class="ne" lang="ne">अनुहार केही साइलेन्ट क्लिपमा मात्र छ। अलि अनौठो लाग्छ। तर आवाजमा म कन्फिडेन्ट छु।</em></p>
+  </div>
+  <!-- no player yet: this video's own TikTok link is not in the files. Put its number in build.py (tt=) and run build.py -->
+  <img class="cover" src="../img/claude-part-4.jpg" alt="Will you trust me if I don&#x27;t show my face?">
+  <a class="cta b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener"><em class="en">Watch on TikTok →</em><em class="ne" lang="ne">TikTok मा हेर्नुहोस् →</em></a>
+  <details class="tr"><summary><em class="en">Read this video in English</em><em class="ne" lang="ne">यो भिडियो अंग्रेजीमा पढ्नुहोस्</em></summary>
+<p class="note"><em class="en">I speak Nepali in the video. This is what I say, in English (from the script).</em><em class="ne" lang="ne">भिडियोमा म नेपाली बोल्छु। मैले भनेको कुरा अंग्रेजीमा यहाँ छ।</em></p>
+<p>My voice goes small on camera. So I turned the camera off.</p>
+<p>My eyes went to the script, not the lens.</p>
+<p>But I was scared: without my face, will people trust me?</p>
+<p>I looked online.</p>
+<p>Some creators put a screen behind the camera.</p>
+<p>So I recorded only my voice.</p>
+<p>I read the script three times. Each time I changed my voice on every line and paid attention to the small details.</p>
+<p>Claude cut the pauses. 84 seconds became 47.</p>
+<p>And my face? Just a few silent clips.</p>
+<p>It feels a bit weird.</p>
+<p>I'm on camera, but I'm not talking.</p>
+<p>But in my voice, I'm confident.</p>
+<p>You tell me: would you trust someone who doesn't show their face? Write it in the comments.</p>
+</details>
+  <div class="pn"><a href="claude-part-3.html"><em class="en">My video got 448 views. Theirs got 577,600. Was I doing it wrong?</em><em class="ne" lang="ne">मेरो भिडियोमा ४४८ भ्युज। उनको ५,७७,६००। के म गलत गर्दै थिएँ?</em> →</a></div>
+</article>
+<footer><div class="links"><a href="../index.html">Home</a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div>Sydney, Australia</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did AI make me better, or just busy? · Doran Karki</title>
+<link rel="stylesheet" href="../site.css">
+<script>
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
+var d=document.documentElement;d.setAttribute('data-lang',l);
+/* the line that types itself under the name: change the words here */
+var P={en:["I'm a pre-primary teacher.","I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्री-प्राइमरी टिचर हुँ।","म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var timer=null;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
+  var list=P[l]||P.en,pi=0,ci=0,del=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
+  (function tick(){var c=chars(list[pi]);
+    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
+    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
+  var b=t.closest&&t.closest('[data-set]');
+  if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
+  if(!m)return;
+  if(t.closest&&t.closest('.menub')){var o=m.classList.toggle('open');t.closest('.menub').setAttribute('aria-expanded',o?'true':'false');return}
+  m.classList.remove('open');});
+document.addEventListener('keydown',function(e){var m=document.getElementById('menu');if(e.key==='Escape'&&m)m.classList.remove('open')});
+document.addEventListener('DOMContentLoaded',startTyping);})();
+</script>
+</head>
+<body>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<main class="page">
+<a class="back" href="../index.html">← Doran Karki</a>
+<article class="vp">
+  <div class="tag a"><em class="en">Investigated</em><em class="ne" lang="ne">खोजेँ</em> <span>· YouTube</span></div>
+  <h1><em class="en">Did AI make me better, or just busy?</em><em class="ne" lang="ne">AI ले मलाई Better बनायो कि Busy?</em></h1>
+  <div class="desc">
+    <p><em class="en">I watched a video with 3 crore views five times, but forgot to make my own.</em><em class="ne" lang="ne">३ करोड भ्युज भएको एउटा भिडियो मैले पाँच चोटि हेरेँ, तर आफ्नै बनाउन बिर्सेँ।</em></p>
+    <p><em class="en">Two weeks before this video, AI started editing my videos. So I looked at my whole 2026 with AI, honestly: did it make me better, or just busy?</em><em class="ne" lang="ne">यो भिडियोभन्दा दुई हप्ता अघि AI ले मेरा भिडियो एडिट गर्न थाल्यो। त्यसैले AI सँगको मेरो पूरा २०२६ इमानदार भएर हेरेँ: यसले मलाई Better बनायो कि Busy मात्र?</em></p>
+  </div>
+  <div class="player wide"><iframe src="https://www.youtube-nocookie.com/embed/PZ_oDskUAzY" title="Did AI make me better, or just busy?" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <a class="cta a" href="https://youtu.be/PZ_oDskUAzY" target="_blank" rel="noopener"><em class="en">Watch on YouTube →</em><em class="ne" lang="ne">YouTube मा हेर्नुहोस् →</em></a>
+  <details class="tr"><summary><em class="en">Read this video in English</em><em class="ne" lang="ne">यो भिडियो अंग्रेजीमा पढ्नुहोस्</em></summary>
+<p class="note"><em class="en">I speak Nepali in the video. This is what I say, in English (the video's English subtitles).</em><em class="ne" lang="ne">भिडियोमा म नेपाली बोल्छु। मैले भनेको कुरा अंग्रेजीमा यहाँ छ।</em></p>
+<p>I watched a video with 3 crore views five times, but forgot to make my own.</p>
+<p>3 crore, 30 million. More people than the whole population of Nepal watched it.</p>
+<p>I studied every cut.</p>
+<p>Instead of my own work. Two weeks ago, AI started editing my videos.</p>
+<p>So the question is: did AI make me better, or just busy?</p>
+<p>Namaste, friends.</p>
+<p>Welcome to Almost Nobody Asks.</p>
+<p>This video is not a tutorial.</p>
+<p>When you suddenly can do everything, and you try to do everything,</p>
+<p>what happens?</p>
+<p>This is that story.</p>
+<p>Even before this, I used AI every day.</p>
+<p>To write scripts. To write captions. To understand my numbers. To know the best time to post. But editing?</p>
+<p>I never thought AI could do that too.</p>
+<p>I was actually looking for a video editor.</p>
+<p>Because editing was the hardest part for me. Cutting the pauses. Saying it again. Cutting again.</p>
+<p>After so much cutting, it didn't even sound like me anymore.</p>
+<p>What my wife told me, I'll tell you later.</p>
+<p>First, here's how it started.</p>
+<p>It was a Monday.</p>
+<p>I was watching TikTok on my work break,</p>
+<p>and a video came up.</p>
+<p>Its caption said:</p>
+<p>made with Claude.</p>
+<p>Claude is an AI, like ChatGPT.</p>
+<p>I found a free class about it on YouTube, posted just two days before.</p>
+<p>At home, I copied everything they did, even the instructions they gave the AI.</p>
+<p>But for the sample video, I gave it my own,</p>
+<p>because I wanted my own style.</p>
+<p>And it didn't work.</p>
+<p>You show your barber a photo, right? "Cut my hair like this."</p>
+<p>That photo is called a REFERENCE.</p>
+<p>I showed the wrong photo. And the hair got cut wrong too.</p>
+<p>I couldn't find free photos of Nepal.</p>
+<p>On many old maps, they never left the sea empty. They drew sea monsters there.</p>
+<p>My AI did the same.</p>
+<p>Where there was no photo, it put an empty box.</p>
+<p>That's called a PLACEHOLDER.</p>
+<p>To be honest, until two weeks ago, I didn't know this word either.</p>
+<p>When the video is ready, the computer "bakes" the final video.</p>
+<p>That's called a RENDER.</p>
+<p>Like a cake.</p>
+<p>Until it comes out of the oven, you don't know if it turned out right.</p>
+<p>I baked it three times.</p>
+<p>Even knowing I had a 7 am shift the next morning, I stayed up till midnight.</p>
+<p>Now you'll ask, why didn't you give up?</p>
+<p>Because it could solve the one problem that had worn me out for months.</p>
+<p>By Thursday, even before rendering,</p>
+<p>I could see every shot.</p>
+<p>Pick the text. Pick the sound.</p>
+<p>And I saved that method as a SKILL.</p>
+<p>Like writing down mum's recipe.</p>
+<p>Next time, all in one go.</p>
+<p>But here's the truth.</p>
+<p>That was the easy part.</p>
+<p>Once I started posting, I started scrolling too.</p>
+<p>Every time I opened the feed, something new.</p>
+<p>'What if' videos.</p>
+<p>World maps. Slow 3D stories.</p>
+<p>Think about this.</p>
+<p>Every video you see is, out of someone's hundreds of videos,</p>
+<p>the single best one.</p>
+<p>Right in the first videos, I saw channels with millions of views.</p>
+<p>And I felt jealous. JEALOUSY.</p>
+<p>But I forgot to ask: was money spent on those views?</p>
+<p>And I ran after it.</p>
+<p>One TikTok got about three thousand views.</p>
+<p>It was a fast-paced one.</p>
+<p>So I thought, I need to be FAST too.</p>
+<p>I tried an AI voice.</p>
+<p>I even opened a new channel. About SHARKS.</p>
+<p>I was thinking of buying an even bigger paid AI plan.</p>
+<p>Even of opening a small company to make videos for others.</p>
+<p>Then one evening, I told my wife all of this.</p>
+<p>She backed me, and said: if you really want it, we'll do it.</p>
+<p>But she said: better to make good QUALITY than keep jumping from one thing to the next.</p>
+<p>I know this about myself.</p>
+<p>As soon as I see something new is possible, I get excited fast.</p>
+<p>So let's test my own beliefs against my own numbers.</p>
+<p>I believed three things.</p>
+<p>One: FAST videos win.</p>
+<p>Two: an AI voice is as good as mine.</p>
+<p>Three: a big plan means lots of views.</p>
+<p>But what's the truth?</p>
+<p>I made a tribute video in an AI voice.</p>
+<p>I'd recorded my own voice too. Still, we chose the AI voice.</p>
+<p>Instagram and Facebook together: under 700 views.</p>
+<p>On YouTube, just one view.</p>
+<p>And my own story, in my own voice: over 2,000 views on Instagram in just 8 hours.</p>
+<p>And people SHARED it.</p>
+<p>But to be fair, the topic was different too.</p>
+<p>So this isn't proof, just a hint.</p>
+<p>So, fast? Sometimes it works.</p>
+<p>But the voice people stopped to hear was mine.</p>
+<p>And the big plan? It didn't write my story.</p>
+<p>I wrote it.</p>
+<p>I noticed something else too.</p>
+<p>Going viral felt more like a game of timing than of people.</p>
+<p>Like yawning. See someone yawn, and lots of people yawn too.</p>
+<p>You probably just yawned too.</p>
+<p>When people see others react, they react too.</p>
+<p>This is just my view from these two weeks. Not a rule.</p>
+<p>So, did AI make me BETTER, or BUSY?</p>
+<p>Both.</p>
+<p>The tools made me BETTER. Chasing others made me BUSY.</p>
+<p>Here's what I learned.</p>
+<p>Dhyaan. FOCUS.</p>
+<p>Focus matters more than everything that's possible.</p>
+<p>Jealousy isn't all bad.</p>
+<p>It shows your rahar: what you really want.</p>
+<p>But chase it too far, and you lose your own story. Your OWN STORY.</p>
+<p>If I could meet myself from two weeks ago, I'd say just one thing:</p>
+<p>Not what others are getting. Focus on what you need.</p>
+<p>And if you're also thinking of buying a big paid AI plan, ask yourself first:</p>
+<p>One: what will I make with it that I can't make now?</p>
+<p>Two: is this my story, or someone else's trend?</p>
+<p>Three: even with few views, will I keep making this?</p>
+<p>The rest is up to you.</p>
+<p>That was my 2026 with AI.</p>
+<p>And for 2027, I'm choosing dhairya. PATIENCE.</p>
+<p>And my own stories.</p>
+<p>What keeps pulling you away from your own ideas? Write it in the comments.</p>
+<p>I read every one.</p>
+<p>If you want to see one of those stories, watch my Dhukuti video next.</p>
+<p>Thank you so much for watching.</p>
+</details>
+  <div class="pn"><a href="claude-part-3.html">← <em class="en">My video got 448 views. Theirs got 577,600. Was I doing it wrong?</em><em class="ne" lang="ne">मेरो भिडियोमा ४४८ भ्युज। उनको ५,७७,६००। के म गलत गर्दै थिएँ?</em></a><a href="claude-part-2.html"><em class="en">I had never made an animation. Could I make a scene from the Ramayana?</em><em class="ne" lang="ne">मैले कहिल्यै एनिमेसन बनाएको थिइनँ। रामायणको एउटा दृश्य बनाउन सक्छु?</em> →</a></div>
+</article>
+<footer><div class="links"><a href="../index.html">Home</a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div>Sydney, Australia</footer>
+</main>
+</body>
+</html>

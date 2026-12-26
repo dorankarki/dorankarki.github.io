@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a teacher who can&#x27;t code make his own app? · Doran Karki</title>
+<link rel="stylesheet" href="../site.css">
+<script>
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
+var d=document.documentElement;d.setAttribute('data-lang',l);
+/* the line that types itself under the name: change the words here */
+var P={en:["I'm a pre-primary teacher.","I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्री-प्राइमरी टिचर हुँ।","म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var timer=null;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
+  var list=P[l]||P.en,pi=0,ci=0,del=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
+  (function tick(){var c=chars(list[pi]);
+    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
+    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
+  var b=t.closest&&t.closest('[data-set]');
+  if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
+  if(!m)return;
+  if(t.closest&&t.closest('.menub')){var o=m.classList.toggle('open');t.closest('.menub').setAttribute('aria-expanded',o?'true':'false');return}
+  m.classList.remove('open');});
+document.addEventListener('keydown',function(e){var m=document.getElementById('menu');if(e.key==='Escape'&&m)m.classList.remove('open')});
+document.addEventListener('DOMContentLoaded',startTyping);})();
+</script>
+</head>
+<body>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<main class="page">
+<a class="back" href="../index.html">← Doran Karki</a>
+<article class="vp">
+  <div class="tag b"><em class="en">Built</em><em class="ne" lang="ne">बनाएँ</em> <span>· Claude series, Part 1</span></div>
+  <h1><em class="en">Can a teacher who can't code make his own app?</em><em class="ne" lang="ne">कोड नजान्ने टिचरले आफ्नै एप बनाउन सक्छ?</em></h1>
+  <div class="desc">
+    <p><em class="en">I'm a pre-primary teacher and I had only just learned to use AI.</em><em class="ne" lang="ne">म प्री-प्राइमरी टिचर हुँ, AI चलाउन भर्खरै सिकेको।</em></p>
+    <p><em class="en">I told Claude what I wanted, in Nepali. It asked me two questions. Nine minutes later my own app opened: it matches the colour of photos.</em><em class="ne" lang="ne">के चाहियो मैले Claude लाई नेपालीमा भनेँ। उसले दुईटा प्रश्न सोध्यो। नौ मिनेटपछि फोटोको कलर मिलाउने मेरै एप खुल्यो।</em></p>
+    <p><em class="en">I did not write one line of code.</em><em class="ne" lang="ne">मैले एक लाइन कोड लेखिनँ।</em></p>
+  </div>
+  <!-- no player yet: this video's own TikTok link is not in the files. Put its number in build.py (tt=) and run build.py -->
+  <img class="cover" src="../img/claude-part-1.jpg" alt="Can a teacher who can&#x27;t code make his own app?">
+  <a class="cta b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener"><em class="en">Watch on TikTok →</em><em class="ne" lang="ne">TikTok मा हेर्नुहोस् →</em></a>
+  <details class="tr"><summary><em class="en">Read this video in English</em><em class="ne" lang="ne">यो भिडियो अंग्रेजीमा पढ्नुहोस्</em></summary>
+<p class="note"><em class="en">I speak Nepali in the video. This is what I say, in English (from the script).</em><em class="ne" lang="ne">भिडियोमा म नेपाली बोल्छु। मैले भनेको कुरा अंग्रेजीमा यहाँ छ।</em></p>
+<p>I made an app without code. It only took nine minutes.</p>
+<p>I'm a pre-primary teacher. I only just learned to use AI.</p>
+<p>But I was already using it to edit videos. Come, let us go to the computer.</p>
+<p>On Saturday, Claude made me a web page to compare photo colours.</p>
+<p>The next day I wondered: can my own computer do it, without giving Claude the photos each time?</p>
+<p>So I thought: why not build something myself?</p>
+<p>First, take a photo.</p>
+<p>Put that photo into Claude.</p>
+<p>Then just speak in Nepali.</p>
+<p>Make me an app where I can pick which LUT I want for a photo.</p>
+<p>A LUT is a colour filter. That was the whole request.</p>
+<p>It asked me two questions. I picked my answers. That's it.</p>
+<p>Nine minutes later…</p>
+<p>This app opened!</p>
+<p>Add a photo. Pick colours. Compare. Save.</p>
+<p>Then I asked for more. Now it adds words too.</p>
+<p>Like a magazine story.</p>
+<p>You don't need to know code. Say what you want, in Nepali.</p>
+<p>What app would you make? Tell me in the comments.</p>
+</details>
+  <div class="pn"><a href="claude-part-2.html">← <em class="en">I had never made an animation. Could I make a scene from the Ramayana?</em><em class="ne" lang="ne">मैले कहिल्यै एनिमेसन बनाएको थिइनँ। रामायणको एउटा दृश्य बनाउन सक्छु?</em></a><a href="dhukuti.html"><em class="en">Is dhukuti illegal in Australia?</em><em class="ne" lang="ne">अस्ट्रेलियामा ढुकुटी गैरकानुनी हो?</em> →</a></div>
+</article>
+<footer><div class="links"><a href="../index.html">Home</a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div>Sydney, Australia</footer>
+</main>
+</body>
+</html>
