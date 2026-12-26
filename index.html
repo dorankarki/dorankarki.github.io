@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doran Karki: I chase the questions that bother me</title>
-<meta name="description" content="Doran Karki, a pre-primary teacher from Nepal. I chase the questions that bother me: some I investigate, some I build my way out of with AI.">
+<meta name="description" content="Doran Karki. Someone, somewhere, trying to understand how the world works. AI helped me make what you are reading.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Doran Karki: I chase the questions that bother me">
-<meta property="og:description" content="A pre-primary teacher from Nepal. Some questions I investigate. Some I build my way out of with AI.">
+<meta property="og:description" content="Someone, somewhere, trying to understand how the world works. AI helped me make what you are reading.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23171615'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23e5484d' text-anchor='middle'%3E?%3C/text%3E%3C/svg%3E">
 <style>
@@ -197,8 +197,8 @@
 var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
 var d=document.documentElement;d.setAttribute('data-lang',l);
 /* the line that types itself under the name: change the words here */
-var P={en:["I'm a pre-primary teacher.","I chase questions.","I build with AI.","I investigate."],
-       ne:["म प्री-प्राइमरी टिचर हुँ।","म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var P={en:["I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
 var timer=null;
 function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
 function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
@@ -224,19 +224,19 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   <!-- WHO: one screen. Name, one sentence, two doors. -->
   <p class="hi">नमस्ते 🙏</p>
   <h1 aria-label="Doran Karki"><span id="nm">Doran Karki</span><span class="cur" aria-hidden="true">|</span></h1>
-  <p class="typed"><span id="ty">I'm a pre-primary teacher.</span><span class="cur" aria-hidden="true">|</span></p>
-  <p class="who"><em class="en">A pre-primary teacher from Nepal. When a question bothers me, I chase it<span class="mark">.</span> Some I investigate. Some I build my way out of with AI. Then I show you everything.</em><em class="ne" lang="ne">नेपालको प्री-प्राइमरी टिचर। कुनै प्रश्नले मन पोल्यो भने म त्यसको पछि लाग्छु<span class="mark">।</span> कति खोज्छु। कति AI सँग आफैँ बनाएर हल गर्छु। अनि सबै तपाईंलाई देखाउँछु।</em></p>
+  <p class="typed"><span id="ty">I chase questions.</span><span class="cur" aria-hidden="true">|</span></p>
+  <p class="who"><em class="en">Someone, somewhere, trying to understand how the world works. AI helped me make what you are reading.</em><em class="ne" lang="ne">कोही, कतै, संसार कसरी चल्छ भनेर बुझ्न खोज्दै। तपाईंले अहिले पढिरहनुभएको कुरा बनाउन AI ले मलाई सघायो।</em></p>
 
   <div class="doors">
-    <a class="door b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
-      <div class="verb"><span class="vi">🛠️</span> <em class="en">I build</em><em class="ne" lang="ne">म बनाउँछु</em></div>
-      <div class="what"><em class="en">The Claude series: real things made with AI, step by step</em><em class="ne" lang="ne">Claude सिरिज: AI सँग बनाएका साँच्चैका कुरा, स्टेप बाइ स्टेप</em></div>
-      <div class="on">TikTok →</div>
-    </a>
     <a class="door a" href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">
-      <div class="verb"><span class="vi">🔎</span> <em class="en">I investigate</em><em class="ne" lang="ne">म खोज्छु</em></div>
+      <div class="verb"><span class="vi">🔎</span> <em class="en">How it works</em><em class="ne" lang="ne">यो कसरी चल्छ</em></div>
       <div class="what"><em class="en">Almost Nobody Asks: the full story, with sources</em><em class="ne" lang="ne">Almost Nobody Asks: पूरा कथा, स्रोतसहित</em></div>
       <div class="on">YouTube →</div>
+    </a>
+    <a class="door b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
+      <div class="verb"><span class="vi">🛠️</span> <em class="en">What I made with it</em><em class="ne" lang="ne">यसबाट मैले के बनाएँ</em></div>
+      <div class="what"><em class="en">The Claude series: real things made with AI, step by step</em><em class="ne" lang="ne">Claude सिरिज: AI सँग बनाएका साँच्चैका कुरा, स्टेप बाइ स्टेप</em></div>
+      <div class="on">TikTok →</div>
     </a>
   </div>
   <p class="lang"><em class="en">I speak Nepali in my videos. With English subtitles.</em><em class="ne" lang="ne">म भिडियोमा नेपाली बोल्छु। अंग्रेजी सबटाइटलसहित।</em></p>
