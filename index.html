@@ -172,6 +172,25 @@
   .wf button[disabled] { opacity:.55; cursor:default; }
   .wf .trap { position:absolute; left:-9999px; }
   .wf .msg { font-size:15.5px; font-weight:600; min-height:1.4em; } .wf .msg.ok { color:var(--build); } .wf .msg.bad { color:var(--red); }
+
+  /* pinned video + typed name (27 Dec) */
+  h1 { min-height:1.15em; } h1 .cur { color:var(--red); font-weight:300; animation:blink 1s steps(1) infinite; }
+  @media (prefers-reduced-motion:reduce){ h1 .cur { display:none; } }
+  .pin { margin-top:22px; display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px; }
+  .pinv { aspect-ratio:9/16; border-radius:12px; overflow:hidden; background:#000; }
+  .pinv video, .player video { width:100%; height:100%; object-fit:cover; display:block; }
+  .pin .pk { font-size:17px; font-weight:800; line-height:1.3; }
+  .pin .pd { color:var(--soft); font-size:15px; margin-top:6px; }
+  .pin a { display:inline-block; margin-top:10px; font-size:14.5px; font-weight:700; color:var(--red); text-decoration:none; padding:4px 0; }
+  @media (max-width:430px){ .door .verb .vi { display:block; font-size:22px; margin-bottom:2px; } }
+  .player.own { width:325px; max-width:100%; aspect-ratio:9/16; }
+  @media (min-width:700px){ .pin { grid-template-columns:190px 1fr; gap:20px; padding:14px; } .pin .pk { font-size:20px; } }
+  @media (min-width:1040px){
+    main { max-width:1260px; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) 236px; column-gap:36px; }
+    main { grid-template-rows:auto auto auto auto 1fr; }
+    main>.pin { grid-column:3; grid-row:1/span 5; display:block; margin-top:0; align-self:start; }
+    .pin .pint { margin-top:10px; } .pin .pk { font-size:17px; }
+  }
 </style>
 <script>
 (function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
@@ -203,28 +222,38 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
 <main>
 
   <!-- WHO: one screen. Name, one sentence, two doors. -->
-  <p class="hi">नमस्ते। म प्री-प्राइमरी टिचर हुँ।</p>
-  <h1>Doran Karki</h1>
+  <p class="hi">नमस्ते 🙏</p>
+  <h1 aria-label="Doran Karki"><span id="nm">Doran Karki</span><span class="cur" aria-hidden="true">|</span></h1>
   <p class="typed"><span id="ty">I'm a pre-primary teacher.</span><span class="cur" aria-hidden="true">|</span></p>
   <p class="who"><em class="en">A pre-primary teacher from Nepal, living in Sydney. When a question bothers me, I chase it<span class="mark">.</span> Some I investigate. Some I build my way out of with AI. Then I show you everything.</em><em class="ne" lang="ne">नेपालको प्री-प्राइमरी टिचर, सिड्नीमा बस्छु। कुनै प्रश्नले मन पोल्यो भने म त्यसको पछि लाग्छु<span class="mark">।</span> कति खोज्छु। कति AI सँग आफैँ बनाएर हल गर्छु। अनि सबै तपाईंलाई देखाउँछु।</em></p>
 
   <div class="doors">
     <a class="door b" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">
-      <div class="verb"><em class="en">I build</em><em class="ne" lang="ne">म बनाउँछु</em></div>
+      <div class="verb"><span class="vi">🛠️</span> <em class="en">I build</em><em class="ne" lang="ne">म बनाउँछु</em></div>
       <div class="what"><em class="en">The Claude series: real things made with AI, step by step</em><em class="ne" lang="ne">Claude सिरिज: AI सँग बनाएका साँच्चैका कुरा, स्टेप बाइ स्टेप</em></div>
       <div class="on">TikTok →</div>
     </a>
     <a class="door a" href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">
-      <div class="verb"><em class="en">I investigate</em><em class="ne" lang="ne">म खोज्छु</em></div>
+      <div class="verb"><span class="vi">🔎</span> <em class="en">I investigate</em><em class="ne" lang="ne">म खोज्छु</em></div>
       <div class="what"><em class="en">Almost Nobody Asks: the full story, with sources</em><em class="ne" lang="ne">Almost Nobody Asks: पूरा कथा, स्रोतसहित</em></div>
       <div class="on">YouTube →</div>
     </a>
   </div>
   <p class="lang"><em class="en">I speak Nepali in my videos. With English subtitles.</em><em class="ne" lang="ne">म भिडियोमा नेपाली बोल्छु। अंग्रेजी सबटाइटलसहित।</em></p>
 
+  <!-- PINNED: the मिलाप chai poem (user, 27 Dec). To pin another video: change the two media/ files and the words. -->
+  <aside class="pin" id="pin">
+    <div class="pinv"><video controls playsinline preload="none" poster="media/milap_poster.jpg"><source src="media/milap.mp4" type="video/mp4"></video></div>
+    <div class="pint">
+      <div class="pk">📌 <em class="en">A poem is waiting for you</em><em class="ne" lang="ne">तपाईंलाई एउटा कविता पर्खिरहेको छ</em> ☕</div>
+      <div class="pd"><em class="en">मिलाप: 67 seconds, to the chai I burnt while filming the rain 🌧️</em><em class="ne" lang="ne">मिलाप: ६७ सेकेन्ड, पानी खिच्दाखिच्दै डढेको चियालाई 🌧️</em></div>
+      <a href="v/chai-poem.html"><em class="en">Read about it →</em><em class="ne" lang="ne">यसबारे पढ्नुहोस् →</em></a>
+    </div>
+  </aside>
+
   <!-- WHY: the person -->
   <section class="why">
-    <h2 id="why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></h2>
+    <h2 id="why">💬 <em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></h2>
     <p><em class="en">Living abroad, I don't have the friend I used to talk to, and the time zones never match. These videos are how I talk now. I'd like you to talk back.</em><em class="ne" lang="ne">विदेशमा बस्दा, पहिले कुरा गर्ने साथी अहिले छैन, र समय कहिल्यै मिल्दैन। अहिले म यिनै भिडियोबाट कुरा गर्छु। तपाईं पनि मसँग कुरा गर्नुहोस् भन्ने चाहन्छु।</em></p>
     <p><em class="en">I'm not a tech person. I teach small children. If I can do this, so can you, and I show the parts that went wrong too.</em><em class="ne" lang="ne">म टेक मान्छे होइन। म साना बच्चालाई पढाउँछु। मैले सकेँ भने तपाईं पनि सक्नुहुन्छ, र बिग्रेका कुरा पनि म देखाउँछु।</em></p>
   </section>
@@ -232,7 +261,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   <!-- JOURNAL: newest entry. Made by build.py from journal.md -->
   <!--journal-start-->
   <section>
-    <h2 id="journal"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></h2>
+    <h2 id="journal">📓 <em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></h2>
     <p class="sub"><em class="en">What I'm working on, day by day.</em><em class="ne" lang="ne">म केमा काम गर्दै छु, दिनदिनै।</em></p>
     <a class="jr" href="journal.html">
       <div class="when">27 December 2026</div>
@@ -245,7 +274,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   <!-- PROOF: the questions. Newest on top. UPDATE HERE each time a video goes out:
        copy one <a class="q"> block, change the words and the link. -->
   <section>
-    <h2 id="questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></h2>
+    <h2 id="questions">❓ <em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></h2>
     <p class="sub"><em class="en">Tap one to watch what happened.</em><em class="ne" lang="ne">के भयो हेर्न एउटा थिच्नुहोस्।</em></p>
     <div class="qs">
 
@@ -318,7 +347,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
 
   <!-- EARLIER: older TikToks that are posted (from SCHEDULE.md). Only Dhukuti has its own video link in the files. -->
   <section>
-    <h2 id="earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></h2>
+    <h2 id="earlier">⏪ <em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></h2>
     <p class="sub"><em class="en">Before the Claude series.</em><em class="ne" lang="ne">Claude सिरिज अघि।</em></p>
     <div class="qs">
       <a class="q a" href="v/starlink-part-2.html">
@@ -344,7 +373,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
 
   <!-- TALK BACK -->
   <section class="talk">
-    <h2><em class="en">Which question should I chase next?</em><em class="ne" lang="ne">अब कुन प्रश्न पछ्याऊँ?</em></h2>
+    <h2>🤔 <em class="en">Which question should I chase next?</em><em class="ne" lang="ne">अब कुन प्रश्न पछ्याऊँ?</em></h2>
     <p><em class="en">Something that bothers you, that nobody around you is asking. Leave it as a comment on my newest video.</em><em class="ne" lang="ne">तपाईंलाई मन पोल्ने, तर वरिपरि कसैले नसोध्ने कुरा। मेरो नयाँ भिडियोमा कमेन्ट गर्नुहोस्।</em></p>
     <a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener"><em class="en">Tell me on TikTok →</em><em class="ne" lang="ne">TikTok मा भन्नुहोस् →</em></a>
   </section>
@@ -365,7 +394,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
 
   <!-- ALSO MADE: proof outside the videos -->
   <section>
-    <h2 id="also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></h2>
+    <h2 id="also">🧩 <em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></h2>
         <a class="aina" href="https://www.tiktok.com/@ainadanda.tales" target="_blank" rel="noopener">
       <img src="data:image/jpeg;base64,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" alt="Tika, the boy in Ainadanda Tales">
       <div><b>Ainadanda Tales →</b>
@@ -379,7 +408,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   <!-- WRITE TO ME: the form. FORM ADDRESS = the action="" below (the form service's address for Doran's inbox).
        While action is empty the whole block stays hidden on the live site. To look at it: index.html?preview=form -->
   <section id="write" hidden>
-    <h2><em class="en">Write to me</em><em class="ne" lang="ne">मलाई लेख्नुहोस्</em></h2>
+    <h2>✉️ <em class="en">Write to me</em><em class="ne" lang="ne">मलाई लेख्नुहोस्</em></h2>
     <p class="sub"><em class="en">A question, a thought, or just hello. It comes straight to my inbox.</em><em class="ne" lang="ne">प्रश्न, विचार, वा नमस्ते मात्र। सिधै मेरो इनबक्समा आउँछ।</em></p>
     <form class="wf" action="" method="post" novalidate>
       <label><em class="en">Your name</em><em class="ne" lang="ne">तपाईंको नाम</em><input type="text" name="name" autocomplete="name" required></label>
@@ -416,5 +445,16 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   </footer>
 
 </main>
+<script>
+/* the name types itself: English, then Nepali (user, 27 Dec). Change the two spellings here. */
+(function(){var el=document.getElementById('nm');if(!el)return;
+var names=['Doran Karki','डोरन कार्की'];
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+var pi=0,ci=chars(names[0]).length,del=true;
+setTimeout(function tick(){var c=chars(names[pi]);
+ if(del){ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%names.length;setTimeout(tick,300);return}setTimeout(tick,45)}
+ else{ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;setTimeout(tick,3200);return}setTimeout(tick,95)}},3200);})();
+</script>
 </body>
 </html>

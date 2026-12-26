@@ -160,3 +160,22 @@
   .wf button[disabled] { opacity:.55; cursor:default; }
   .wf .trap { position:absolute; left:-9999px; }
   .wf .msg { font-size:15.5px; font-weight:600; min-height:1.4em; } .wf .msg.ok { color:var(--build); } .wf .msg.bad { color:var(--red); }
+
+  /* pinned video + typed name (27 Dec) */
+  h1 { min-height:1.15em; } h1 .cur { color:var(--red); font-weight:300; animation:blink 1s steps(1) infinite; }
+  @media (prefers-reduced-motion:reduce){ h1 .cur { display:none; } }
+  .pin { margin-top:22px; display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px; }
+  .pinv { aspect-ratio:9/16; border-radius:12px; overflow:hidden; background:#000; }
+  .pinv video, .player video { width:100%; height:100%; object-fit:cover; display:block; }
+  .pin .pk { font-size:17px; font-weight:800; line-height:1.3; }
+  .pin .pd { color:var(--soft); font-size:15px; margin-top:6px; }
+  .pin a { display:inline-block; margin-top:10px; font-size:14.5px; font-weight:700; color:var(--red); text-decoration:none; padding:4px 0; }
+  @media (max-width:430px){ .door .verb .vi { display:block; font-size:22px; margin-bottom:2px; } }
+  .player.own { width:325px; max-width:100%; aspect-ratio:9/16; }
+  @media (min-width:700px){ .pin { grid-template-columns:190px 1fr; gap:20px; padding:14px; } .pin .pk { font-size:20px; } }
+  @media (min-width:1040px){
+    main { max-width:1260px; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) 236px; column-gap:36px; }
+    main { grid-template-rows:auto auto auto auto 1fr; }
+    main>.pin { grid-column:3; grid-row:1/span 5; display:block; margin-top:0; align-self:start; }
+    .pin .pint { margin-top:10px; } .pin .pk { font-size:17px; }
+  }
