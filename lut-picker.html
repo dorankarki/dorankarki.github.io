@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUT Picker · Doran Karki</title>
+<link rel="stylesheet" href="site.css">
+<script>
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+var q=/[?&]lang=(en|ne)/.exec(location.search);if(q)l=q[1]; /* a link ending in ?lang=ne opens in Nepali */
+var d=document.documentElement;d.setAttribute('data-lang',l);
+/* the line that types itself under the name: change the words here */
+var P={en:["I chase questions.","I build with AI.","I investigate."],
+       ne:["म प्रश्न पछ्याउँछु।","म AI सँग बनाउँछु।","म खोज्छु।"]};
+var timer=null;
+function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
+function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
+  var list=P[l]||P.en,pi=0,ci=0,del=false;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
+  (function tick(){var c=chars(list[pi]);
+    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
+    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
+  var b=t.closest&&t.closest('[data-set]');
+  if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
+  if(!m)return;
+  if(t.closest&&t.closest('.menub')){var o=m.classList.toggle('open');t.closest('.menub').setAttribute('aria-expanded',o?'true':'false');return}
+  m.classList.remove('open');});
+document.addEventListener('keydown',function(e){var m=document.getElementById('menu');if(e.key==='Escape'&&m)m.classList.remove('open')});
+document.addEventListener('DOMContentLoaded',startTyping);})();
+</script>
+</head>
+<body>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="index.html"><span class="mi" aria-hidden="true">🏠</span><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="index.html#lut"><span class="mi" aria-hidden="true">🎨</span><em class="en">LUT Picker app</em><em class="ne" lang="ne">LUT Picker एप</em></a><a href="index.html#about"><span class="mi" aria-hidden="true">👋</span><em class="en">About me</em><em class="ne" lang="ne">मेरो बारेमा</em></a><a href="index.html#why"><span class="mi" aria-hidden="true">💬</span><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="journal.html"><span class="mi" aria-hidden="true">📓</span><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="index.html#questions"><span class="mi" aria-hidden="true">❓</span><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="index.html#earlier"><span class="mi" aria-hidden="true">⏪</span><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="index.html#also"><span class="mi" aria-hidden="true">🧩</span><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<main class="page">
+<a class="back" href="index.html">← Doran Karki</a>
+<article class="lp"><img src="img/lut-picker.png" alt="LUT Picker app icon">
+<h1>LUT Picker</h1>
+<p class="sub"><em class="en">My own Mac app for the colours of a photo.</em><em class="ne" lang="ne">फोटोको कलरका लागि मेरै Mac एप।</em></p>
+<a class="dl" href="files/LUT-Picker.zip" download>⬇️ <em class="en">Download for Mac (free, 1.5 MB)</em><em class="ne" lang="ne">Mac का लागि डाउनलोड (निःशुल्क, १.५ MB)</em></a>
+<h2><em class="en">What it does</em><em class="ne" lang="ne">यसले के गर्छ</em></h2><ul><li><em class="en">Eight colour looks are inside. You can also add your own .cube looks.</em><em class="ne" lang="ne">आठवटा कलर लुक भित्रै छन्। आफ्नै .cube लुक पनि थप्न मिल्छ।</em></li><li><em class="en">Compare looks side by side, then add blur, grain or words.</em><em class="ne" lang="ne">लुकहरू सँगै राखेर दाँज्नुहोस्, अनि ब्लर, ग्रेन वा शब्द थप्नुहोस्।</em></li><li><em class="en">If you want, Google Gemini suggests a look. You use your own free key from Google.</em><em class="ne" lang="ne">चाहनुभयो भने Google Gemini ले लुक सुझाउँछ। त्यसका लागि Google को आफ्नै निःशुल्क key चाहिन्छ।</em></li></ul><h2><em class="en">How to open it the first time</em><em class="ne" lang="ne">पहिलो पटक कसरी खोल्ने</em></h2><p><em class="en">I have not paid for an Apple developer account, so your Mac will warn you that it cannot check this app. Open it only if you trust me.</em><em class="ne" lang="ne">मैले Apple को पैसा लाग्ने डेभलपर एकाउन्ट लिएको छैन, त्यसैले तपाईंको Mac ले यो एप जाँच्न सकिएन भनेर चेतावनी दिन्छ। मलाई विश्वास लागे मात्र खोल्नुहोस्।</em></p><ol><li><em class="en">Open the downloaded file. The LUT Picker app appears. Drag it into Applications.</em><em class="ne" lang="ne">डाउनलोड भएको फाइल खोल्नुहोस्। LUT Picker एप आउँछ। त्यसलाई Applications मा तान्नुहोस्।</em></li><li><em class="en">Open the app. When the warning comes, click Done.</em><em class="ne" lang="ne">एप खोल्नुहोस्। चेतावनी आएपछि Done थिच्नुहोस्।</em></li><li><em class="en">Go to System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway.</em><em class="ne" lang="ne">System Settings, अनि Privacy &amp; Security मा जानुहोस्। तल गएर Open Anyway थिच्नुहोस्।</em></li><li><em class="en">Type your Mac password. After this it opens normally.</em><em class="ne" lang="ne">आफ्नो Mac को पासवर्ड हाल्नुहोस्। त्यसपछि सधैं सामान्य रूपमा खुल्छ।</em></li></ol><h2><em class="en">Good to know</em><em class="ne" lang="ne">थाहा पाउनुपर्ने</em></h2><ul><li><em class="en">It works on Mac only, with macOS 14 or newer. Not on phones or Windows.</em><em class="ne" lang="ne">Mac मा मात्र चल्छ, macOS 14 वा नयाँ। फोन र Windows मा चल्दैन।</em></li><li><em class="en">Your photos stay on your Mac. Only when you press the Gemini button does a small copy go to Google. On its free plan, Google may use it to improve its products.</em><em class="ne" lang="ne">तपाईंका फोटो तपाईंकै Mac मा रहन्छन्। Gemini को बटन थिचेपछि मात्र सानो कपी Google मा जान्छ। निःशुल्क प्लानमा Google ले त्यसलाई आफ्नो सेवा सुधार्न प्रयोग गर्न सक्छ।</em></li></ul>
+<a class="cta" href="v/claude-part-1.html"><em class="en">The story of how I built it →</em><em class="ne" lang="ne">यो कसरी बनाएँ, त्यसको कथा →</em></a></article>
+<div class="share"><button type="button" id="sharebtn">📤 <em class="en">Share this page</em><em class="ne" lang="ne">यो पेज सेयर गर्नुहोस्</em></button><span class="said" role="status"></span></div>
+<script>
+/* share (29 Dec): the phone's own share sheet; on a computer without one, copies the link */
+(function(){var b=document.getElementById('sharebtn'),m=b.parentNode.querySelector('.said');
+function say(en,ne){m.innerHTML='<em class="en">'+en+'</em><em class="ne" lang="ne">'+ne+'</em>'}
+b.addEventListener('click',function(){var u=location.href.split(/[?#]/)[0];m.textContent='';
+if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+if(!navigator.clipboard){say(u,u);return}
+navigator.clipboard.writeText(u).then(function(){say('Link copied.','लिङ्क कपी भयो।')},function(){say(u,u)});});})();
+</script>
+<footer><div class="links"><a href="index.html">Home</a><a href="journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div></footer>
+</main>
+</body>
+</html>
