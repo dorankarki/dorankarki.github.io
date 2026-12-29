@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
 </script>
 </head>
 <body>
-<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../index.html#why"><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#also"><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
+<button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu"><a href="../index.html"><span class="mi" aria-hidden="true">🏠</span><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="../index.html#lut"><span class="mi" aria-hidden="true">🎨</span><em class="en">LUT Picker app</em><em class="ne" lang="ne">LUT Picker एप</em></a><a href="../index.html#about"><span class="mi" aria-hidden="true">👋</span><em class="en">About me</em><em class="ne" lang="ne">मेरो बारेमा</em></a><a href="../index.html#why"><span class="mi" aria-hidden="true">💬</span><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></a><a href="../journal.html"><span class="mi" aria-hidden="true">📓</span><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="../index.html#questions"><span class="mi" aria-hidden="true">❓</span><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="../index.html#earlier"><span class="mi" aria-hidden="true">⏪</span><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></a><a href="../index.html#also"><span class="mi" aria-hidden="true">🧩</span><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></a></nav><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
 <main class="page">
 <a class="back" href="../index.html">← Doran Karki</a>
 <article class="vp">
@@ -46,6 +46,16 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   
   <div class="pn"><a href="claude-part-1.html">← <em class="en">Can a teacher who can't code make his own app?</em><em class="ne" lang="ne">कोड नजान्ने टिचरले आफ्नै एप बनाउन सक्छ?</em></a><a href="powerball.html"><em class="en">What happens to people who actually win Powerball?</em><em class="ne" lang="ne">Powerball साँच्चै जित्ने मान्छेलाई के हुन्छ?</em> →</a></div>
 </article>
+<div class="share"><button type="button" id="sharebtn">📤 <em class="en">Share this page</em><em class="ne" lang="ne">यो पेज सेयर गर्नुहोस्</em></button><span class="said" role="status"></span></div>
+<script>
+/* share (29 Dec): the phone's own share sheet; on a computer without one, copies the link */
+(function(){var b=document.getElementById('sharebtn'),m=b.parentNode.querySelector('.said');
+function say(en,ne){m.innerHTML='<em class="en">'+en+'</em><em class="ne" lang="ne">'+ne+'</em>'}
+b.addEventListener('click',function(){var u=location.href.split(/[?#]/)[0];m.textContent='';
+if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+if(!navigator.clipboard){say(u,u);return}
+navigator.clipboard.writeText(u).then(function(){say('Link copied.','लिङ्क कपी भयो।')},function(){say(u,u)});});})();
+</script>
 <footer><div class="links"><a href="../index.html">Home</a><a href="../journal.html"><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@AlmostNobodyAsks" target="_blank" rel="noopener">YouTube</a></div></footer>
 </main>
 </body>
