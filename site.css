@@ -116,10 +116,25 @@
   .jr .first { color:var(--soft); font-size:15px; margin-top:4px; }
   .jr .more { display:inline-block; margin-top:8px; font-size:14px; font-weight:700; color:var(--red); }
   .menub { position:fixed; top:18px; left:14px; z-index:7; width:42px; height:42px; border-radius:50%; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:19px; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.12); }
-  .menu { position:fixed; top:66px; left:14px; z-index:7; display:none; min-width:210px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
-  .menu.open { display:block; }
-  .menu a { display:block; padding:11px 14px; border-radius:9px; text-decoration:none; font-weight:600; font-size:16px; }
-  .menu a:hover { background:var(--buildbg); }
+  /* menu = a sheet that slides up from the bottom on a phone, a panel at the top left on a computer (user, 31 Dec: like Chrome on his phone) */
+  .shade { position:fixed; inset:0; z-index:8; background:rgba(0,0,0,.55); opacity:0; visibility:hidden; transition:opacity .25s, visibility .25s; }
+  .menu { position:fixed; left:0; right:0; bottom:0; z-index:9; max-height:88vh; overflow-y:auto; overscroll-behavior:contain; background:var(--bg); border-radius:26px 26px 0 0; padding:0 0 max(22px, env(safe-area-inset-bottom)); box-shadow:0 -8px 34px rgba(0,0,0,.28); transform:translateY(105%); visibility:hidden; transition:transform .3s cubic-bezier(.2,.8,.2,1), visibility .3s; outline:none; }
+  .menu.open { transform:none; visibility:visible; } .menu.open + .shade { opacity:1; visibility:visible; }
+  .menu.drag { transition:none; }
+  .menu .grab { display:block; width:100%; height:30px; border:0; background:none; cursor:pointer; padding:0; } .menu .grab::before { content:""; display:block; width:44px; height:5px; border-radius:3px; background:var(--soft); opacity:.55; margin:0 auto; }
+  .menu a { text-decoration:none; color:var(--ink); }
+  .mrow { display:flex; gap:12px; overflow-x:auto; padding:6px 18px 16px; scrollbar-width:none; border-bottom:1px solid var(--line); } .mrow::-webkit-scrollbar { display:none; }
+  .mrow a { flex:0 0 74px; text-align:center; font-size:13px; font-weight:600; line-height:1.25; }
+  .mrow i { display:flex; align-items:center; justify-content:center; width:60px; height:60px; margin:0 auto 7px; border-radius:17px; background:var(--card); border:1px solid var(--line); font-size:27px; font-style:normal; }
+  .me { display:flex; align-items:center; gap:14px; margin:16px 18px 0; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:20px; }
+  .me img { width:56px; height:56px; border-radius:50%; flex:none; display:block; } .me b { display:block; color:var(--ink); font-size:18px; line-height:1.3; } .me span { color:var(--soft); font-size:15px; }
+  .mlist { margin:14px 18px 0; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:0 16px; }
+  .mlist a { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:54px; font-size:17px; font-weight:600; } .mlist a + a { border-top:1px solid var(--line); } .mlist .mi { font-size:20px; }
+  .menu a:hover em, .menu a:hover b { color:var(--build); } .menu a:hover i { border-color:var(--build); }
+  .menu a:focus-visible, .menu .grab:focus-visible { outline:3px solid var(--ask); outline-offset:-3px; border-radius:14px; }
+  @media (max-width:699px){ html.mopen { overflow:hidden; } }
+  @media (min-width:700px){ .menu { left:14px; right:auto; top:68px; bottom:auto; width:390px; max-height:calc(100vh - 84px); border:1px solid var(--line); border-radius:22px; padding:16px 0 18px; box-shadow:0 14px 40px rgba(0,0,0,.24); transform:translateY(-10px); opacity:0; transition:transform .18s, opacity .18s, visibility .18s; } .menu.open { opacity:1; } .menu .grab { display:none; } .mrow { gap:4px; } .mrow a { flex:1 1 0; min-width:0; } .shade { background:rgba(0,0,0,.28); } }
+  @media (prefers-reduced-motion:reduce){ .menu, .shade { transition:none; } }
   .typed { font-size:20px; font-weight:700; color:var(--build); margin-top:6px; min-height:1.55em; }
   .typed .cur { color:var(--red); font-weight:400; animation:blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0; } }
@@ -192,8 +207,6 @@
   /* Tike: the three accounts (29 Dec) */
   .tikel { margin-top:10px; display:flex; gap:12px; }
 
-  /* symbols in the menu (29 Dec) */
-  .menu .mi { display:inline-block; width:1.9em; font-size:19px; }
 
   /* share button (29 Dec) */
   .share { margin-top:34px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:15px; }
