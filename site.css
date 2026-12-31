@@ -174,8 +174,23 @@
   @media (min-width:700px){ .app { grid-template-columns:150px 1fr; gap:26px; padding:26px; align-items:center; } .app img { width:150px; height:150px; } .app h2 { font-size:40px; } }
   .lp h2 { margin-top:34px; } .lp img { width:120px; height:120px; display:block; } .lp ol, .lp ul { margin:12px 0 0 1.3em; padding:0; } .lp li { margin-top:8px; } .lp .dl { margin-top:18px; }
 
+  /* logos instead of words for YouTube / TikTok / Instagram links (user, 31 Dec) */
+  .lg { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; background:#000; box-shadow:0 0 0 1px rgba(255,255,255,.22); vertical-align:middle; }
+  .lg svg { width:24px; height:24px; fill:#fff; }
+  .lg.youtube { background:#f00; } .lg.instagram { background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af); }
+  a.lg:hover, a:hover > .on .lg { transform:scale(1.06); } .lg:focus-visible { outline:3px solid var(--ask); outline-offset:3px; }
+  /* logo + words, filling the width (user, 31 Dec) */
+  .watch, .follow { display:grid; grid-template-columns:1fr; gap:10px; margin-top:18px; } .follow { margin:0 0 16px; }
+  .pb { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-weight:700; font-size:16px; line-height:1.25; }
+  .pb:hover { border-color:currentColor; } .pb:focus-visible { outline:3px solid var(--ask); outline-offset:3px; }
+  .pb .lg { width:32px; height:32px; border-radius:9px; flex:none; } .pb .lg svg { width:18px; height:18px; }
+  @media (min-width:440px){ .watch { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:1fr; } }
+  @media (min-width:720px){ .follow { grid-template-columns:repeat(3,1fr); } }
+  footer .links { gap:4px 18px; margin-bottom:14px; }
+  /* two places to watch (31 Dec) */
+  .on.two { display:flex; flex-wrap:wrap; gap:12px; }
   /* Tike: the three accounts (29 Dec) */
-  .tikel { margin-top:8px; display:flex; gap:18px; font-size:15px; } .tikel a { padding:6px 0; font-weight:600; color:var(--build); }
+  .tikel { margin-top:10px; display:flex; gap:12px; }
 
   /* symbols in the menu (29 Dec) */
   .menu .mi { display:inline-block; width:1.9em; font-size:19px; }
@@ -204,9 +219,17 @@
     .pin .pint { margin-top:10px; } .pin .pk { font-size:17px; }
   }
 
-  /* three in front, the rest behind More (27 Dec) */
   .moreq { display:contents; } .moreq[hidden] { display:none; }
-  .morebtn { display:block; margin:16px auto 0; font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:11px 26px; min-height:44px; cursor:pointer; }
-  .morebtn:hover { border-color:var(--red); color:var(--red); }
-  .morebtn .m2, .morebtn[aria-expanded="true"] .m1 { display:none; } .morebtn[aria-expanded="true"] .m2 { display:inline; }
   @media (min-width:1040px){ .qs.shut>a.q:nth-of-type(3), .qs .moreq>a.q:last-child { grid-column:1/-1; } }
+
+/* shortcuts, cards, swipe row, short Tike text (user, 31 Dec: "ok well update that") */
+.cuts{display:flex;justify-content:space-between;gap:6px;margin:20px 0 4px} .cuts a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;line-height:1.25}
+.cuts i{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:24px;font-style:normal;margin:0 auto 6px}
+.fold{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px} .fold h2{margin:0} .fold p{margin-top:8px}
+.fold summary,.tk summary{list-style:none;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--red);margin-top:10px} .fold summary::-webkit-details-marker,.tk summary::-webkit-details-marker{display:none}
+.swipe{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding:0 20px 8px 0}
+.swipe .moreq{display:contents!important} .swipe .q{flex:0 0 250px;scroll-snap-align:start;display:block!important;padding:0 0 14px;margin:0!important;overflow:hidden}
+.swipe .q img.th{width:100%!important;height:141px!important;border-radius:0} .swipe .q>div{padding:10px 14px 0} .swipe .q .got,.swipe .q .go{display:none}
+.cuts a:hover i{border-color:var(--red)} .cuts a:focus-visible{outline:3px solid var(--ask);outline-offset:4px;border-radius:14px}
+@media (min-width:700px){.cuts{justify-content:flex-start;gap:14px}.cuts a{flex:0 0 84px}.swipe .q{flex-basis:300px}.swipe .q img.th{height:169px!important}}
+@media (min-width:1040px){main{grid-template-rows:auto auto auto auto auto 1fr}main>.cuts{grid-column:1}main>.doors,main>.pin{grid-row:1/span 6}main>section.fold{max-width:none}}
