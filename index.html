@@ -297,12 +297,22 @@ document.addEventListener('DOMContentLoaded',function(){var m=document.getElemen
   m.addEventListener('touchend',end);m.addEventListener('touchcancel',end)});
 document.addEventListener('DOMContentLoaded',startTyping);})();
 </script>
+<style>
+  /* his photo beside the name, phones only */
+  .topme{display:none}
+  @media (max-width:699px){
+    main{position:relative}
+    .topme{display:block;position:absolute;right:20px;--s:min(120px,calc(100vw - 266px));top:calc(147px - var(--s)/2);width:var(--s);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+    .topme img{display:block;width:100%;height:100%;object-fit:cover}
+  }
+</style>
 </head>
 <body>
 <button type="button" class="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button><nav class="menu" id="menu" aria-label="Menu" tabindex="-1"><button type="button" class="grab" aria-label="Close menu"></button><div class="mrow"><a href="index.html"><i aria-hidden="true">🏠</i><em class="en">Home</em><em class="ne" lang="ne">गृहपृष्ठ</em></a><a href="journal.html"><i aria-hidden="true">📓</i><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="index.html#questions"><i aria-hidden="true">❓</i><em class="en">Questions I've chased</em><em class="ne" lang="ne">मैले पछ्याएका प्रश्नहरू</em></a><a href="index.html#lut"><i aria-hidden="true">🎨</i><em class="en">LUT Picker app</em><em class="ne" lang="ne">LUT Picker एप</em></a><a href="index.html#also"><i aria-hidden="true">🧩</i><em class="en">Tike</em><em class="ne" lang="ne">Tike</em></a></div><a class="me" href="index.html#about"><img src="img/doran.jpg" width="56" height="56" alt=""><span><b>Doran Karki</b><em class="en">About me</em><em class="ne" lang="ne">मेरो बारेमा</em></span></a><div class="mlist"><a href="index.html#why"><span><em class="en">Why I do this</em><em class="ne" lang="ne">म यो किन गर्छु</em></span><span class="mi" aria-hidden="true">💬</span></a><a href="index.html#earlier"><span><em class="en">Earlier on TikTok</em><em class="ne" lang="ne">पहिले TikTok मा</em></span><span class="mi" aria-hidden="true">⏪</span></a><a href="index.html#also"><span><em class="en">Also built with AI</em><em class="ne" lang="ne">AI सँग बनाएका अरू कुरा</em></span><span class="mi" aria-hidden="true">🧩</span></a></div></nav><div class="shade"></div><div class="langsw" aria-label="Language"><button type="button" data-set="ne">🇳🇵 नेपाली</button><button type="button" data-set="en">🇬🇧 English</button></div>
 <main>
 
   <!-- WHO: one screen. Name, one sentence, two doors. -->
+  <a class="topme" href="#about" aria-label="About me"><img src="img/doran-top.jpg" width="384" height="384" alt="Doran Karki"></a>
   <p class="hi">नमस्ते 🙏</p>
   <h1 aria-label="Doran Karki"><span id="nm">Doran Karki</span><span class="cur" aria-hidden="true">|</span></h1>
   <p class="typed"><span id="ty">I chase questions.</span><span class="cur" aria-hidden="true">|</span></p>
