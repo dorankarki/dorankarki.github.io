@@ -135,7 +135,9 @@
   @media (max-width:699px){ html.mopen { overflow:hidden; } }
   @media (min-width:700px){ .menu { left:14px; right:auto; top:68px; bottom:auto; width:390px; max-height:calc(100vh - 84px); border:1px solid var(--line); border-radius:22px; padding:16px 0 18px; box-shadow:0 14px 40px rgba(0,0,0,.24); transform:translateY(-10px); opacity:0; transition:transform .18s, opacity .18s, visibility .18s; } .menu.open { opacity:1; } .menu .grab { display:none; } .mrow { gap:4px; } .mrow a { flex:1 1 0; min-width:0; } .shade { background:rgba(0,0,0,.28); } }
   @media (prefers-reduced-motion:reduce){ .menu, .shade { transition:none; } }
-  .typed { font-size:20px; font-weight:700; color:var(--build); margin-top:6px; min-height:1.55em; }
+  .typed .gap{float:right;display:block;width:0;height:0}
+.typed{line-height:1.5}
+.typed { font-size:20px; font-weight:700; color:var(--build); margin-top:6px; min-height:1.55em; }
   .typed .cur { color:var(--red); font-weight:400; animation:blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0; } }
   @media (prefers-reduced-motion:reduce){ .typed .cur { animation:none; } }

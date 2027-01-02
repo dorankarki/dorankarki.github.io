@@ -149,7 +149,9 @@
   @media (max-width:699px){ html.mopen { overflow:hidden; } }
   @media (min-width:700px){ .menu { left:14px; right:auto; top:68px; bottom:auto; width:390px; max-height:calc(100vh - 84px); border:1px solid var(--line); border-radius:22px; padding:16px 0 18px; box-shadow:0 14px 40px rgba(0,0,0,.24); transform:translateY(-10px); opacity:0; transition:transform .18s, opacity .18s, visibility .18s; } .menu.open { opacity:1; } .menu .grab { display:none; } .mrow { gap:4px; } .mrow a { flex:1 1 0; min-width:0; } .shade { background:rgba(0,0,0,.28); } }
   @media (prefers-reduced-motion:reduce){ .menu, .shade { transition:none; } }
-  .typed { font-size:20px; font-weight:700; color:var(--build); margin-top:6px; min-height:1.55em; }
+  .typed .gap{float:right;display:block;width:0;height:0}
+.typed{line-height:1.5}
+.typed { font-size:20px; font-weight:700; color:var(--build); margin-top:6px; min-height:1.55em; }
   .typed .cur { color:var(--red); font-weight:400; animation:blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0; } }
   @media (prefers-reduced-motion:reduce){ .typed .cur { animation:none; } }
@@ -278,11 +280,21 @@ var P={en:["I chase questions.","I build with AI.","I investigate."],
 var timer=null;
 function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
 function startTyping(){var el=document.getElementById('ty');if(!el)return;clearTimeout(timer);
-  var list=P[l]||P.en,pi=0,ci=0,del=false;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=list[0];return}
-  (function tick(){var c=chars(list[pi]);
-    if(!del){ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;timer=setTimeout(tick,1700);return}timer=setTimeout(tick,70)}
-    else{ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%list.length;timer=setTimeout(tick,350);return}timer=setTimeout(tick,32)}})();}
+  var list=P[l]||P.en,fz=/[?&]freeze=(\d+)/.exec(location.search),still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.innerHTML='';var gap=document.createElement('i');gap.className='gap';el.appendChild(gap);
+  var rows=list.map(function(t,i){if(i)el.appendChild(document.createTextNode(' '));var r=document.createElement('span');el.appendChild(r);return r});
+  (function fit(){var ph=document.querySelector('.topme'),a=ph&&ph.getBoundingClientRect(),b=el.getBoundingClientRect();
+    if(a&&a.width&&a.bottom>b.top){gap.style.width=Math.max(0,b.right-a.left+12)+'px';gap.style.height=Math.max(0,a.bottom-b.top-4)+'px'}else{gap.style.width=gap.style.height='0'}
+    if(!window.__fit){window.__fit=1;addEventListener('resize',function(){var e=document.getElementById('ty'),g=e&&e.querySelector('.gap'),p=document.querySelector('.topme');if(!g||!p)return;var a=p.getBoundingClientRect(),b=e.getBoundingClientRect();if(a.width&&a.bottom>b.top){g.style.width=Math.max(0,b.right-a.left+12)+'px';g.style.height=Math.max(0,a.bottom-b.top-4)+'px'}else{g.style.width=g.style.height='0'}})}})();
+  var cur=document.createElement('span');cur.className='cur';cur.setAttribute('aria-hidden','true');cur.textContent='|';
+  function show(n){var left=n,at=0;rows.forEach(function(r,i){var c=chars(list[i]),k=Math.max(0,Math.min(c.length,left));left-=c.length;r.textContent=c.slice(0,k).join('');if(k>0)at=i});
+    if(n<total)rows[at].appendChild(cur);else if(cur.parentNode)cur.parentNode.removeChild(cur)}
+  var total=list.reduce(function(a,t){return a+chars(t).length},0);
+  el.style.minHeight='';show(total);el.style.minHeight=el.offsetHeight+'px'; /* hold the finished height, so the page below does not jump while it types */
+  if(fz){show(Math.min(total,+fz[1]));return}
+  if(still){show(total);return}
+  var n=0,ends=[],acc=0;list.forEach(function(t){acc+=chars(t).length;ends.push(acc)});
+  (function tick(){n++;show(n);if(n>=total)return;timer=setTimeout(tick,ends.indexOf(n)>=0?650:60)})();}
 document.addEventListener('click',function(e){var t=e.target,m=document.getElementById('menu');
   var b=t.closest&&t.closest('[data-set]');
   if(b){l=b.getAttribute('data-set');d.setAttribute('data-lang',l);try{localStorage.setItem('lang',l)}catch(e){}startTyping();return}
@@ -321,8 +333,8 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   <!-- WHO: one screen. Name, one sentence, two doors. -->
   <a class="topme" href="#about" aria-label="About me"><img src="img/doran-top.jpg" width="384" height="384" alt="Doran Karki"></a>
   <p class="hi">नमस्ते 🙏</p>
-  <h1 aria-label="Doran Karki"><span id="nm">Doran Karki</span><span class="cur" aria-hidden="true">|</span></h1>
-  <p class="typed"><span id="ty">I chase questions.</span><span class="cur" aria-hidden="true">|</span></p>
+  <h1><em class="en">Doran Karki</em><em class="ne" lang="ne">दोरण कार्की</em></h1>
+  <p class="typed" id="ty">I chase questions. I build with AI. I investigate.</p>
   <p class="who"><em class="en">Someone, somewhere, trying to understand how the world works. AI helped me make what you are reading.</em><em class="ne" lang="ne">कोही, कतै, संसार कसरी चल्छ भनेर बुझ्न खोज्दै। तपाईंले अहिले पढिरहनुभएको कुरा बनाउन AI ले मलाई सघायो।</em></p>
 
   <nav class="cuts" aria-label="Shortcuts"><a href="#journal"><i aria-hidden="true">📓</i><em class="en">Journal</em><em class="ne" lang="ne">डायरी</em></a><a href="#questions"><i aria-hidden="true">❓</i><em class="en">Questions</em><em class="ne" lang="ne">प्रश्न</em></a><a href="#lut"><i aria-hidden="true">🎨</i><em class="en">LUT Picker</em><em class="ne" lang="ne">LUT Picker</em></a><a href="#also"><i aria-hidden="true">🧩</i><em class="en">Tike</em><em class="ne" lang="ne">Tike</em></a><a href="#about"><i aria-hidden="true">👋</i><em class="en">About me</em><em class="ne" lang="ne">मेरो बारेमा</em></a></nav>
@@ -599,17 +611,7 @@ navigator.clipboard.writeText(u).then(function(){say('Link copied.','लिङ�
   </footer>
 
 </main>
-<script>
-/* the name types itself: English, then Nepali (user, 27 Dec). Change the two spellings here. */
-(function(){var el=document.getElementById('nm');if(!el)return;
-var names=['Doran Karki','दोरन कार्की'];
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-function chars(t){try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t),function(x){return x.segment})}catch(e){return Array.from(t)}}
-var pi=0,ci=chars(names[0]).length,del=true;
-setTimeout(function tick(){var c=chars(names[pi]);
- if(del){ci--;el.textContent=c.slice(0,ci).join('');if(ci<=0){del=false;pi=(pi+1)%names.length;setTimeout(tick,300);return}setTimeout(tick,45)}
- else{ci++;el.textContent=c.slice(0,ci).join('');if(ci>=c.length){del=true;setTimeout(tick,3200);return}setTimeout(tick,95)}},3200);})();
-</script>
+
 <script>
 (function(){var b=document.getElementById('morebtn'),m=document.getElementById('moreq'),q=document.getElementById('qs');if(!b||!m)return;
 b.addEventListener('click',function(){var open=m.hidden;m.hidden=!open;q.classList.toggle('shut',!open);b.setAttribute('aria-expanded',open?'true':'false');});})();
