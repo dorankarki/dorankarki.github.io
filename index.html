@@ -493,7 +493,6 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
     </form>
     <a class="tt" href="https://www.tiktok.com/@dorankarki" target="_blank" rel="noopener"><em class="en">Tell me on TikTok →</em><em class="ne" lang="ne">TikTok मा भन्नुहोस् →</em></a>
     <a class="tt tt2" href="https://www.instagram.com/insidethebrain_doran/#weblink" target="_blank" rel="noopener"><em class="en">Tell me on Instagram →</em><em class="ne" lang="ne">Instagram मा भन्नुहोस् →</em></a>
-    <a class="tt" href="https://forms.gle/wNHoYKzAHsQRpqP67" target="_blank" rel="noopener"><em class="en">Write it here, no login →</em><em class="ne" lang="ne">यहाँ लेख्नुहोस्, लगइन चाहिँदैन →</em></a>
   </section>
 
   <!-- WHAT WOULD YOU LIKE TO SEE HERE (user, 27 Dec). Shows together with the other boxes, once FORM ADDRESS is filled in -->
@@ -551,15 +550,26 @@ document.addEventListener('DOMContentLoaded',startTyping);})();
   /* one address (action="" of the "Write to me" form) switches on all three boxes */
   (function(){var sec=document.getElementById('write'),main=sec.querySelector('form'),to=main.getAttribute('action');
     var on=!!to||/[?&]preview=form/.test(location.search);
-    if(on){sec.hidden=false;document.getElementById('wish').hidden=false;
-      document.querySelectorAll('form.box').forEach(function(f){f.hidden=false});
-      document.querySelectorAll('.tt').forEach(function(x){x.hidden=true});}
+    /* 2 Jan 2027: the two boxes send straight into the Google Form "Tell Doran" (no visit to Google's page). "Write to me" still waits for its own address. */
+    var gf='https://docs.google.com/forms/d/e/1FAIpQLSdmCY06vEzfTEGaQ2sg0LlTRG2zfVZLZpy86G-qhj9MDV2hmQ/formResponse',
+        gid={'Question to chase':'entry.304764373','Website wish':'entry.650057925'};
+    document.getElementById('wish').hidden=false;
+    document.querySelectorAll('form.box').forEach(function(f){f.hidden=false});
+    document.querySelectorAll('span.tt').forEach(function(x){x.hidden=true});
+    if(on){sec.hidden=false;document.querySelectorAll('.tt').forEach(function(x){x.hidden=true});}
     document.querySelectorAll('form.wf').forEach(function(f){var m=f.querySelector('.msg'),b=f.querySelector('button'),box=f.classList.contains('box');
       function say(en,ne,cls){m.className='msg '+cls;m.innerHTML='<em class="en">'+en+'</em><em class="ne" lang="ne">'+ne+'</em>'}
       f.addEventListener('submit',function(e){e.preventDefault();var v=f.elements;
         if(!v.message.value.trim()||(!box&&(!v.name.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.value.trim())))){
           if(box)say('Please write something first.','पहिले केही लेख्नुहोस्।','bad');
           else say('Please fill in your name, a real email and your message.','नाम, सही इमेल र सन्देश भर्नुहोस्।','bad');return}
+        if(box){if(v._gotcha.value){f.reset();say('Sent. Thank you, I read every message.','पठाइयो। धन्यवाद, म हरेक सन्देश पढ्छु।','ok');return}
+          var q=new URLSearchParams();q.append(gid[f.dataset.about],v.message.value.trim());
+          b.disabled=true;say('Sending…','पठाउँदै…','');
+          fetch(gf,{method:'POST',mode:'no-cors',body:q})
+            .then(function(){f.reset();say('Sent. Thank you, I read every message.','पठाइयो। धन्यवाद, म हरेक सन्देश पढ्छु।','ok')})
+            .catch(function(){say('It did not go through. Please try again in a minute.','पठाउन सकिएन। एक छिनपछि फेरि प्रयास गर्नुहोस्।','bad')})
+            .then(function(){b.disabled=false});return}
         if(!to){say('Preview only: this form is not connected to an inbox yet.','प्रिभ्यु मात्र: यो फर्म अझै इनबक्ससँग जोडिएको छैन।','bad');return}
         var d=new FormData(f);if(box)d.append('about',f.dataset.about);
         b.disabled=true;say('Sending…','पठाउँदै…','');
