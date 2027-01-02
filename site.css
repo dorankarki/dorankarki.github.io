@@ -54,7 +54,6 @@
 
   .talk { border-left:3px solid var(--red); padding:2px 0 2px 16px; }
   .talk p { margin-top:6px; color:var(--soft); font-size:16px; }
-  .talk a.tt { margin-right:22px; }
   .talk a { display:inline-block; margin-top:12px; font-weight:600; text-decoration:underline;
             text-decoration-color:var(--red); text-underline-offset:4px; padding:4px 0; }
 
@@ -174,6 +173,13 @@
   .wf textarea { min-height:130px; resize:vertical; }
   .wf button { justify-self:start; font:inherit; font-weight:700; font-size:16px; padding:13px 22px; border:0; border-radius:12px; background:var(--ink); color:var(--bg); cursor:pointer; }
   .wf button[disabled] { opacity:.55; cursor:default; }
+  .wf.box { grid-template-columns:1fr auto; gap:8px 8px; align-items:end; max-width:520px; }
+  .wf.box label { position:relative; display:block; }
+  .wf.box textarea { min-height:46px; height:46px; max-height:160px; resize:none; padding:11px 16px; border-radius:23px; line-height:1.4; overflow:hidden; display:block; }
+  .wf.box label em { position:absolute; left:17px; top:12px; font-size:16px; font-weight:400; color:var(--soft); pointer-events:none; }
+  .wf.box textarea:not(:placeholder-shown) ~ em { display:none; }
+  .wf.box button { justify-self:end; width:46px; height:46px; padding:0; border-radius:50%; display:grid; place-items:center; }
+  .wf.box .msg { grid-column:1 / -1; min-height:0; }
   .wf .trap { position:absolute; left:-9999px; }
   .wf .msg { font-size:15.5px; font-weight:600; min-height:1.4em; } .wf .msg.ok { color:var(--build); } .wf .msg.bad { color:var(--red); }
 
