@@ -54,6 +54,7 @@
 
   .talk { border-left:3px solid var(--red); padding:2px 0 2px 16px; }
   .talk p { margin-top:6px; color:var(--soft); font-size:16px; }
+  .talk a.tt { margin-right:22px; }
   .talk a { display:inline-block; margin-top:12px; font-weight:600; text-decoration:underline;
             text-decoration-color:var(--red); text-underline-offset:4px; padding:4px 0; }
 
